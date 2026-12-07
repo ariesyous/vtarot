@@ -12,7 +12,7 @@ function Card({ card, position, onReveal, buttonRef }) {
           className={revealed ? "card card-revealed" : "card"}
           type="button"
           ref={buttonRef}
-          aria-label={revealed ? `${position} card revealed` : `Reveal ${position} card`}
+          aria-label={revealed ? `${position}, ${card.name}, ${card.reversed ? "reversed" : "upright"}` : `Reveal ${position} card`}
           aria-disabled={revealed || undefined}
           tabIndex={revealed ? -1 : undefined}
           onClick={revealed ? undefined : () => onReveal(card.id)}

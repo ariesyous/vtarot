@@ -1,7 +1,7 @@
 # GEMINI.md - Project Context
 
 ## Project Overview
-**Lumina Tarot** is a minimal, frontend-only tarot web application built with **React 19** and **Vite**. It provides a 3-card spread (Past, Present, Future) and includes interpretations for both Major and Minor Arcana. The app is designed for easy deployment to static hosting like GitHub Pages.
+**Lumina Tarot** is a minimal, frontend-only tarot web application built with **React 19** and **Vite**. It offers one-, three-, and five-card spreads with interpretations for both Major and Minor Arcana. The app is designed for easy deployment to static hosting like GitHub Pages.
 
 ### Key Technologies
 - **Frontend Framework:** React 19
@@ -12,11 +12,12 @@
 ### Architecture & Components
 - **`src/App.jsx`:** Shuffles the deck, tracks drawn cards, and displays the completed reading.
 - **`src/data/deck.js`:** Generates the 78-card deck object, mapping names to local image paths.
-- **`src/data/meanings.js`:** Contains upright and reversed meanings, themes, and next steps for every card.
-- **`src/data/combinedReading.js`:** Connects the three card interpretations in position order.
+- **`src/data/meanings.js`** contains artwork notes, upright and reversed meanings, themes, and next steps for every card.
+- **`src/data/spreads.js`** defines the available spreads and the interpretation of each position.
+- **`src/data/combinedReading.js`** connects the cards in the selected spread and identifies recurring suits or Major Arcana.
 - **`src/components/`:**
   - `Card.jsx`: Handles the 3D flip animation and card rendering (face-up/down, reversed).
-  - `Spread.jsx`: Layout container for the 3-card reading.
+  - `Spread.jsx` lays out the selected reading.
   - `Controls.jsx`: Action buttons for drawing, revealing all cards, and starting over.
 - **`public/cards/`:** Directory for card artwork (78 `.jpg` files).
 
@@ -57,7 +58,7 @@ npx gh-pages -d dist
 ### Key Logic
 - **Shuffle:** Implements the Fisher-Yates algorithm in `App.jsx`.
 - **Card State:** Cards include `revealed` (boolean) and `reversed` (boolean) properties.
-- **Meanings:** `getCardInterpretation` selects orientation-specific content. `getCombinedReading` uses it to write one interpretation and reflection prompt for the spread.
+- **Meanings** come from `getCardInterpretation` for the drawn orientation. Each spread has a reading function that connects the cards and supplies a reflection prompt.
 
 ### Asset Management
 - Card images follow a specific naming convention:

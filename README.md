@@ -4,19 +4,25 @@ A beautiful, minimal frontend-only tarot web application built with React and Vi
 
 ## Features
 - Full 78-card Tarot Deck (Major and Minor Arcana)
-- One-step draw for a three-card spread (Past, Present, Future)
+- Four spreads to choose from
+  - Past, present, future (three cards)
+  - Daily card (one card)
+  - Situation, challenge, advice (three cards)
+  - Two paths (five cards)
 - Keyboard-accessible reveals, one card at a time or all at once
 - Support for reversed cards
-- A combined interpretation and reflection prompt, with expandable card meanings
+- Expandable meanings as each card turns over, with artwork notes, position-specific interpretations, and practical next steps
+- A combined reading and reflection for the selected spread, including connections between cards that share a suit or Major Arcana when a pattern emerges
 - Responsive layout and reduced-motion support
 
 ## Project Structure
 - `src/components/Card.jsx`: Face-down/face-up card component with 3D flip animation.
-- `src/components/Spread.jsx`: Layout container for the 3-card spread.
+- `src/components/Spread.jsx` lays out the selected spread.
 - `src/components/Controls.jsx`: Draw, reveal all, and start over.
 - `src/data/deck.js`: Data generation for the 78 tarot cards.
-- `src/data/meanings.js`: Upright and reversed card meanings and themes.
-- `src/data/combinedReading.js`: Browser-side interpretation of the three-card combination.
+- `src/data/meanings.js` holds each card's artwork notes, upright and reversed meanings, themes, and suggested actions.
+- `src/data/spreads.js` defines each draw, its positions, and how to read each position.
+- `src/data/combinedReading.js` connects the cards in each spread and identifies recurring suits or Major Arcana.
 - `src/App.jsx`: Shuffle, reading state, and the completed reading.
 
 ## Setup and Development

@@ -94,3 +94,67 @@ export function getCombinedReading(cards) {
 
   return { interpretation, reflection };
 }
+
+const DAILY_LENSES = {
+  change: "Revisit one ordinary part of your routine later today and see what has shifted since morning.",
+  choice: "Pay attention to a small decision you usually make on autopilot. Give yourself a moment to hear your reasons.",
+  effort: "Notice which part of a task gets your best energy today and what helps you begin.",
+  attention: "Spend a little longer with a moment you would usually hurry through. See which detail stays with you.",
+  support: "During one exchange today, notice who offers help, who receives it, and how that feels.",
+  limits: "Catch the moment just before you agree to something. Give your available time and energy a say.",
+  stability: "Notice a small thing you rely on today and the work that keeps it dependable.",
+  conflict: "If a difference of opinion comes up, give each person time to describe what is at stake for them.",
+};
+
+export function getDailyReading([card]) {
+  const focus = getCardInterpretation(card);
+  return {
+    interpretation: `Your focus today is ${focus.theme}. ${DAILY_LENSES[focus.thread]}`,
+    reflection: `What might change if you made time to ${focus.nextStep}?`,
+  };
+}
+
+export function getSituationReading(cards) {
+  const [situation, challenge, advice] = cards.map(getCardInterpretation);
+  const obstacle = situation.thread === challenge.thread
+    ? `The challenge brings up another side of ${THREADS[situation.thread]} through ${challenge.theme}.`
+    : `Consider where ${challenge.theme} makes that situation harder to navigate.`;
+  return {
+    interpretation: `Start by considering ${situation.theme}. ${obstacle} One way to meet the challenge is to ${advice.nextStep}.`,
+    reflection: `How might ${advice.theme} help you work through ${challenge.theme}?`,
+  };
+}
+
+export function getTwoPathsReading(cards) {
+  const [choice, pathA, pathB, priority, step] = cards.map(getCardInterpretation);
+  const overlap = pathA.thread === pathB.thread
+    ? ` Both paths bring up ${THREADS[pathA.thread]}, even if it takes a different form on each.`
+    : "";
+  return {
+    interpretation: `Start by thinking about ${choice.theme}. On Path A, pay attention to ${pathA.theme}. On Path B, consider ${pathB.theme}.${overlap} Weigh both options in light of ${priority.theme}. Before you commit, you could ${step.nextStep}.`,
+    reflection: `On which path would it be easier to ${priority.nextStep}, and why?`,
+  };
+}
+
+const FAMILY_LENSES = {
+  "Major Arcana": "Read those positions as turning points. Which part of this experience might still matter to you a year from now?",
+  Wands: "Trace where an idea gathers energy and where someone has to put that energy to work.",
+  Cups: "Follow the feelings between those positions. Notice who expresses a need and who has room to respond.",
+  Swords: "Look for a thought that carries from one position to the next. What happens to it when someone puts it into words?",
+  Pentacles: "Read those positions in practical terms. Look for what changes hands or takes time, care, or resources to sustain.",
+};
+
+export function getReadingPattern(cards, positions) {
+  const groups = {};
+  cards.forEach((card, index) => {
+    const family = card.suit ?? "Major Arcana";
+    (groups[family] ??= []).push(positions[index].label);
+  });
+
+  const [family, runnerUp] = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
+  const places = groups[family];
+  if (!places || places.length < 2 || places.length === groups[runnerUp]?.length) return null;
+
+  const link = family === "Major Arcana" ? "Major Arcana cards link" : `The suit of ${family} links`;
+  return `${link} ${new Intl.ListFormat("en").format(places)}. ${FAMILY_LENSES[family]}`;
+}

@@ -6,12 +6,12 @@
 }
 
 .header {
-  margin-bottom: clamp(2rem, 7vw, 3.75rem);
+  margin-bottom: clamp(1.75rem, 5vw, 3rem);
 }
 
 .header h1,
-.reading-summary h2,
-.reading-details h3 {
+.reading-summary > h2,
+.details-heading {
   margin: 0;
   font-family: var(--display-font);
   font-weight: 400;
@@ -23,9 +23,44 @@
   letter-spacing: -0.045em;
 }
 
-.header p {
-  margin: 1rem auto 0;
-  max-width: 34ch;
+.spread-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin: 1.25rem auto 0;
+}
+
+.spread-picker label,
+.current-spread {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.spread-picker select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #987452;
+  border-radius: 0.65rem;
+  background-color: #211a2b;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.current-spread {
+  margin: 1.25rem auto 0;
+}
+
+.spread-description {
+  margin: 0.75rem auto 0;
+  max-width: 48ch;
   color: var(--muted);
   font-size: clamp(0.93rem, 2.5vw, 1.05rem);
   line-height: 1.55;
@@ -36,7 +71,7 @@
   max-width: 38rem;
 }
 
-.reading-summary h2 {
+.reading-summary > h2 {
   width: fit-content;
   margin-inline: auto;
   scroll-margin-top: 1.25rem;
@@ -57,13 +92,14 @@
   margin: 0;
 }
 
-.combined-reading .reading-reflection {
+.combined-reading .reading-reflection,
+.combined-reading .reading-pattern {
   margin-top: 0.9rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--line);
 }
 
-.reading-reflection strong {
+.combined-reading strong {
   display: block;
   margin-bottom: 0.25rem;
   color: var(--gold);
@@ -79,7 +115,7 @@
   text-align: left;
 }
 
-.reading-details h3 {
+.details-heading {
   margin-bottom: 0.25rem;
   font-size: 1.35rem;
 }
@@ -140,10 +176,62 @@
   overflow-wrap: anywhere;
 }
 
-.card-meaning > p {
+.meaning-content {
   margin: 0 1rem;
-  padding: 0.65rem 0 0.85rem;
+  padding: 0.9rem 0 1rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   line-height: 1.6;
+}
+
+.meaning-content p,
+.meaning-content dl,
+.meaning-content dd {
+  margin: 0;
+}
+
+.meaning-content .card-family {
+  margin-bottom: 0.35rem;
+  color: var(--gold);
+  font-size: 0.82rem;
+}
+
+.artwork-note {
+  display: grid;
+  grid-template-columns: clamp(4.75rem, 20vw, 7rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.artwork-note img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 4 / 7;
+  border-radius: 0.35rem;
+}
+
+.meaning-content dt,
+.artwork-note strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.meaning-content dt {
+  margin-top: 0.8rem;
+}
+
+@media (max-width: 28rem) {
+  .artwork-note {
+    display: flow-root;
+  }
+
+  .artwork-note img {
+    float: left;
+    width: clamp(4.75rem, 23vw, 6rem);
+    margin: 0 0.85rem 0.25rem 0;
+  }
 }
